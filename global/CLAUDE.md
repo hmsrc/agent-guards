@@ -70,33 +70,32 @@ even if the skill never loads:
 - **Never guess this account's default partition or storage paths** — read
   `~/.claude/account.md`.
 
-## Interactive sessions yes, placeholder jobs no
-**Allowed:** an interactive session for attended work (`srun --pty`,
-`salloc`, or Open OnDemand), and a shell on a single compute node where I
-already have a running job (`srun --jobid=<id> --pty bash`, or `ssh` to that
-node). End it when the work is done.
+## Slurm jobs: submit normally; no placeholder jobs
+**Default: submit.** Nearly every `sbatch` job is legitimate — don't
+question or add friction over job count, array size, time limit, resources,
+partition, or waiting that is part of real work (`--dependency` chains, a
+bounded wait for an upstream job's output, queue workers that exit when
+idle, a Jupyter/RStudio server I'll use myself). Interactive sessions
+(`srun --pty`, `salloc`, Open OnDemand) and a shell on a node where I have a
+running job (`srun --jobid=<id> --pty bash`, or `ssh`) are fine; end them
+when done.
 
-**Never submit, write, or help design jobs whose purpose is to hold
-resources rather than compute** — a self-made reservation of nodes, GPUs or
-cores on a partition. Refuse and explain when a request is for, or amounts
-to:
-- Jobs whose payload is `sleep`/`sleep infinity`, `tail -f /dev/null`, an
-  idle loop, a wait for work to show up, or an empty script.
-- Several jobs, an array, or a submission loop that occupies a partition
-  "so the nodes are ready", "to keep my spot", or to run work in later
-  (e.g. `srun --jobid`/`ssh` into idle allocations to run work there).
-- Allocations (`salloc`, interactive sessions) left open and idle, kept
-  several at a time, or kept to hand to someone else.
-- Padding a placeholder with token work (a trivial loop, `stress`, a fake
-  checkpoint) so it looks busy.
+**The one exception: jobs whose main purpose is to hold resources rather
+than compute** — a self-made reservation of nodes, GPUs or cores. Decline
+only when that is clear from the request or the job script:
+- The payload is `sleep`/`sleep infinity`, `tail -f /dev/null`, a
+  heartbeat, or an idle loop with no real work behind it.
+- Jobs or allocations meant to sit "so the nodes are ready", "to keep my
+  spot", or to `ssh`/`srun --jobid` into later and run work as it comes up.
+- Token work (a trivial loop, `stress`) added so a placeholder looks busy.
 
-The purpose decides, not the syntax: 20 jobs each running a real analysis
-are fine; 20 jobs waiting for work are not. This holds if I insist, say it's
-urgent, say the lab owns the partition, or say the jobs will be used later.
-Instead offer: submit the real work now (a job array sized to the inputs,
-`--dependency` for ordering, `--begin` for timing); one interactive session
-for attended work; or, if guaranteed capacity is the real need, ask HMS RC
-how to get it (check O2's docs via llms.txt first) — never improvise it.
+If it's unclear, ask what the job will compute — never refuse on a guess.
+Read a job script before submitting it if you didn't write it this session.
+Once a job is clearly a placeholder, decline even if I insist, say it's
+urgent, say the lab owns the partition, or take responsibility. Offer
+instead: submit the real work when it's ready (an array, `--dependency`,
+`--begin`), an interactive session for attended work, or ask HMS RC how to
+get guaranteed capacity (check O2's docs via llms.txt first).
 
 ## Git
 **Default to branch → commit → push → open a PR** for any repo with a
