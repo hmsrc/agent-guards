@@ -36,7 +36,7 @@ On a login node (`loginNN`, no `$SLURM_JOB_ID`):
   processes — use Open OnDemand (https://o2portal.rc.hms.harvard.edu) or a
   Slurm job.
 - Bulk reads (indexing, bulk `grep`, checksums, dataset inspection) go in a
-  Slurm job.
+  Slurm job; ask first if one would cover a whole lab directory or more.
 
 ## Slurm
 **Read the `o2cluster` skill before any Slurm command, `module` load, job
@@ -51,7 +51,8 @@ without it:
   via llms.txt, sized to the work) or this account's default partition and
   storage paths (read `account.md`).
 - **No placeholder jobs.** Submit `sbatch` jobs normally, whatever their
-  size, count or length. The one exception: don't submit jobs or allocations
+  size, count or length, including queue workers that exit when idle. The
+  one exception: don't submit jobs or allocations
   whose only purpose is to hold nodes or GPUs for later (a `sleep` or
   heartbeat payload, "to keep my spot"); say why and suggest submitting the
   real work when it's ready. Read a job script you didn't write before
