@@ -15,8 +15,8 @@ packaging/testing them as software is not. This validation has caught real
 defects only by careful reading: relative-anchored `Read(.env)` denies
 (#36), `allowManagedPermissionRulesOnly` voiding the user permission tier
 (#68), `disableBypassPermissionsMode` at a schema-ignored key (#69).
-`docs/managed-deployment-proposal.md` commits to CI validation before any
-managed rollout.
+No managed rollout without CI validation first
+(`etc/claude-code/README.md`, "Before deployment").
 
 Write for a *future Claude Code session reading these files as its own
 instructions*, not a documentation reader: concrete, imperative, unambiguous.

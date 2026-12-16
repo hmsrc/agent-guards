@@ -78,7 +78,6 @@ strictest value across sources. Invariant: **managed ⊆ user** for settings;
 | `etc/claude-code/` | `/etc/claude-code/` (HMS RC staff only) | Managed policy floor: O2 cluster/AI-agent policy (`CLAUDE.md`), deny-only enforcement (`managed-settings.json`, `managed-settings.d/`) | [etc/claude-code/README.md](etc/claude-code/README.md) |
 | `global/` | `~/.claude/` | Universal account standard + per-account facts: job mechanics, git workflow, permission allow/ask/deny lists, hooks, the `o2cluster` and `account-setup` skills | [global/README.md](global/README.md) |
 | `per-project/` | `<repo>/` | Per-project template: build/test/lint overview, data sensitivity flagging, project-specific permission entries — must follow, never contradict, `global/` | `per-project/CLAUDE.md`, `per-project/settings.json` |
-| `docs/` | nowhere (reference only) | Repo-level documents not deployed anywhere | `docs/managed-deployment-proposal.md` — proposal (written for FAS RC) to promote the `global/settings.json` deny/ask lists into the managed tier |
 
 ## Guardrails at a glance
 
@@ -101,8 +100,3 @@ the cluster could ever use. Keeping these at the user tier lets the
 affected person lift one for their own automated run. The managed tier's
 governing test instead: **anything HMS RC permits a human to do, an agent
 may do** — deny-only, never gate.
-
-A formal proposal written for FAS RC (`docs/managed-deployment-proposal.md`) asks staff
-to promote the `global/settings.json` deny/ask lists into
-`/etc/claude-code/managed-settings.json` so they stop being user-editable;
-nothing in this repo depends on it being accepted.

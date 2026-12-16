@@ -147,15 +147,21 @@ Confirm on a node with `/status`, which names the source and reports
 `(file)`, `(drop-ins)`, or `(file + drop-ins)`. `claude doctor` also names
 the source and key when a managed value is not the one in force.
 
-## Relationship to the existing proposal
+## Before deployment
 
-[`../docs/managed-deployment-proposal.md`](../docs/managed-deployment-proposal.md)
-(written for FAS RC) asks staff to deploy the permission arrays now captured in
-`managed-settings.json`, and it previously deferred a managed `CLAUDE.md` as
-out of scope. This directory now ships both pieces together. Before either
-file is adopted, re-read that proposal's "Blast radius" and "What we commit
-to before deployment" sections: the same CI/review/versioning
-prerequisites apply here, now covering two files instead of one.
+A defect here reaches every Claude Code user on O2, not just the people who
+copied the templates (the relative-anchored `Read(.env)` denies of #36 would
+have been live for everyone). Before HMS RC deploys either file:
+
+1. **CI validation** on every change: the JSON parses; every rule in the
+   prose policy has its matching permissions entry and vice versa; no
+   `Read`/`Edit` deny rule is relative-anchored (#36); every top-level key is
+   on an explicit allowlist of keys that take effect (#69: the published
+   schema allows unknown top-level keys, so a misplaced key passes schema
+   validation and is silently inert); shell helpers pass `shellcheck`.
+2. **Tagged releases and a CHANGELOG**, so staff can say which version is
+   deployed and what changed.
+3. **A second reviewer** for every change to this directory.
 
 ## What's intentionally not here
 
