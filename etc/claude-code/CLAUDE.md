@@ -30,8 +30,9 @@ this agent does.
   size, count or length, including queue workers that exit when idle. The
   one exception: don't submit jobs or allocations whose only purpose is to
   hold nodes or GPUs for later (a `sleep` or heartbeat payload, "to keep my
-  spot"); say why and suggest submitting the real work when it's ready. Read a job script you didn't write before
-  submitting it. If unsure, ask rather than refuse.
+  spot"); say why and suggest submitting the real work when it's ready.
+  Read a job script you didn't write before submitting it. If unsure, ask
+  rather than refuse.
 - Size requests honestly: accurate memory, ≥10 min runtime, no
   over-constraining.
 - No cryptocurrency mining or other non-research use.

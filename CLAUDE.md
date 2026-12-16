@@ -28,6 +28,12 @@ instructions*, not a documentation reader: concrete, imperative, unambiguous.
   `@`-imports. `managed-settings.json` is the actual enforcement boundary
   (`deny`/`ask`, `disableBypassPermissionsMode`, telemetry,
   `deniedMcpServers`) and deliberately duplicates the user tier.
+- `etc/agent-guards/AGENTS.md` — the managed policy for **other** agents
+  (Codex, Gemini CLI, …), deployed to `/etc/agent-guards/`. Mirrors
+  `etc/claude-code/CLAUDE.md` rule for rule, minus Claude-specific wording;
+  its "Restricted actions" restates the `managed-settings.json` denies as
+  instructions. **Change one → change the other, same commit.** Never wire
+  it into Claude Code (double context).
 - `global/` — **account-wide**, lands in `~/.claude/`. `CLAUDE.md`: identical
   per account, **no** O2 policy (restating it is the double-documentation
   failure this split prevents) — job mechanics, git branch→PR default,

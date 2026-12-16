@@ -76,6 +76,7 @@ strictest value across sources. Invariant: **managed ⊆ user** for settings;
 | Directory | Deploys to | Purpose | Details |
 |---|---|---|---|
 | `etc/claude-code/` | `/etc/claude-code/` (HMS RC staff only) | Managed policy floor: O2 cluster/AI-agent policy (`CLAUDE.md`), deny-only enforcement (`managed-settings.json`, `managed-settings.d/`) | [etc/claude-code/README.md](etc/claude-code/README.md) |
+| `etc/agent-guards/` | `/etc/agent-guards/` (HMS RC staff only) | Tool-neutral copy of the managed policy (`AGENTS.md`) for agents other than Claude Code; users link it into their tool | [etc/agent-guards/README.md](etc/agent-guards/README.md) |
 | `global/` | `~/.claude/` | Universal account standard + per-account facts: job mechanics, git workflow, permission allow/ask/deny lists, hooks, the `o2cluster` and `account-setup` skills | [global/README.md](global/README.md) |
 | `per-project/` | `<repo>/` | Per-project template: build/test/lint overview, data sensitivity flagging, project-specific permission entries — must follow, never contradict, `global/` | `per-project/CLAUDE.md`, `per-project/settings.json` |
 
