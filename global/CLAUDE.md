@@ -10,34 +10,6 @@ first** (it also resolves `~/.claude/settings.local.json`). Never write
 account facts into this file. If **Managed tier present** reads `no`, say O2
 policy isn't loaded before doing cluster work.
 
-## Where am I?
-Login nodes: `loginNN`; transfer: `transferNN`; compute:
-`compute-<x>-NN-NNN`. Check `hostname` and `$SLURM_JOB_ID`. Any other
-hostname (e.g. a lab's own node) **isn't automatically compute** — check
-`account.md`'s "Private/dedicated nodes" or ask.
-
-## Shared storage — keep scans small
-Home, lab (`/n/groups`, `/n/data1`, `/n/data2`) and scratch are network
-filesystems: every path you touch — with `stat`/`ls` or your built-in
-search/glob/read tools — is cached in the node's shared memory, and large
-scans slow the node for everyone.
-On a login node (`loginNN`, no `$SLURM_JOB_ID`):
-- Stay inside the current project. **Never search, list, or index `$HOME`,
-  `/`, `/n/groups`, `/n/data1`, `/n/data2`, `/n/scratch`, or a whole lab
-  directory.** Ask before any recursive operation outside the project; if
-  you can't ask, don't.
-- **Never walk `.snapshot` directories** (hidden full historical copies). To
-  recover a file, ask which one and copy only that file.
-- List files with `git ls-files` or `rg --files`; give every search a narrow
-  path and a depth limit. No `ls -R`, no `find` without `-maxdepth`, no `du`
-  on large trees — use `quota-v2`.
-- One agent per user; no parallel subagent searches over large trees.
-- No file watchers, dev servers, `--watch`, Jupyter, or other long-lived
-  processes — use Open OnDemand (https://o2portal.rc.hms.harvard.edu) or a
-  Slurm job.
-- Bulk reads (indexing, bulk `grep`, checksums, dataset inspection) go in a
-  Slurm job; ask first if one would cover a whole lab directory or more.
-
 ## Slurm
 **Read the `o2cluster` skill before any Slurm command, `module` load, job
 script, quota/storage decision, data transfer, or environment setup.** Even
@@ -50,13 +22,9 @@ without it:
 - Never guess partition limits (set `-t`/`--mem`/`-c`/`--gres` from O2's docs
   via llms.txt, sized to the work) or this account's default partition and
   storage paths (read `account.md`).
-- **No placeholder jobs.** Submit `sbatch` jobs normally, whatever their
-  size, count or length, including queue workers that exit when idle. The
-  one exception: don't submit jobs or allocations
-  whose only purpose is to hold nodes or GPUs for later (a `sleep` or
-  heartbeat payload, "to keep my spot"); say why and suggest submitting the
-  real work when it's ready. Read a job script you didn't write before
-  submitting it. If unsure, ask rather than refuse.
+- A hostname the managed tier doesn't name (e.g. a lab's own node) **isn't
+  automatically compute** — check `account.md`'s "Private/dedicated nodes"
+  or ask.
 
 ## Git
 **Default to branch → commit → push → open a PR** for any repo with a
