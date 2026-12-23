@@ -58,7 +58,7 @@
 - **Python/environment-manager preference**: record whether this
   account or lab defaults to conda/mamba or `uv`/venv, if there's a
   standing preference (leave blank to have Claude ask each time) — see
-  O2's docs (via llms.txt) for the tradeoffs.
+  the O2 wiki for the tradeoffs.
 
 ## Private/dedicated nodes
 > Resolve only when this account actually works from a lab-owned login

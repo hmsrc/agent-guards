@@ -75,7 +75,7 @@ it only moves if HMS RC staff choose to adopt it centrally.
   | Source | Covers | Example denied commands |
   |---|---|---|
   | Privileges the account does not have | Denied rather than gated — a prompt could not ask anything useful | `sudo`, `dnf`/`yum`/`rpm`, `systemctl` |
-  | HMS AI-agent policy (`<TODO: URL>` — confirm it says "don't read or access data beyond what the current task needs" or equivalent; this row was inherited from FAS RC's policy) | The one published clause restricting an *agent* more than a human — what makes the credential-read denies legitimate at machine scope. Restricts *reading* a secret, not *using* one (see "Using a credential" below) | credential files, `.env`/`secrets/**`, keys, tokens |
+  | HMS Generative AI guidelines (https://it.hms.harvard.edu/about/policies-and-guidelines/generative-ai-guidelines) — confirm it, or the HMS AI Acceptable Use Policy it defers to, says "don't read or access data beyond what the current task needs" or equivalent; this row was inherited from FAS RC's policy) | The one published clause restricting an *agent* more than a human — what makes the credential-read denies legitimate at machine scope. Restricts *reading* a secret, not *using* one (see "Using a credential" below) | credential files, `.env`/`secrets/**`, keys, tokens |
   | Administrator judgement, no citable HMS RC source | Recorded here so a future audit doesn't go looking for a URL that doesn't exist | `Bash(nmap *)` only |
 
   **`~/.ssh` is not a blanket deny.** SSH to a compute node requires

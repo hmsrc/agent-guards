@@ -1,7 +1,7 @@
 #!/bin/bash
 # O2 GPU Slurm job template — copy and edit.
 # Values below are minimum illustrative starting points, not partition
-# maximums. Check O2's docs (via llms.txt) for current GPU types and the
+# maximums. Check the O2 wiki for current GPU types and the
 # exact --gres syntax before requesting a specific GPU model.
 #
 #SBATCH -J jobname                 # change me

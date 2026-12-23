@@ -109,8 +109,8 @@ never describe managed `CLAUDE.md` as a boundary.
   root). A Bash rule matches command text, not program identity — real
   enforcement is sandboxing/hooks, not the glob. Change one side → update
   the other, in the matching tier.
-- **Don't state O2 policy from memory** — point to the O2 docs via
-  llms.txt (precedent: a shipped scratch-purge suggestion that violated
+- **Don't state O2 policy from memory** — point to the O2 wiki
+  (precedent: a shipped scratch-purge suggestion that violated
   actual policy).
 - **Placeholders are intentional, only where files vary per account/
   project**: `account.md`, `per-project/*`, `settings.local.json`. Don't

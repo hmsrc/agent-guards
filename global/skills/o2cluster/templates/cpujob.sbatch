@@ -2,7 +2,7 @@
 # O2 CPU Slurm job template — copy and edit.
 # -c/--mem/-t below are deliberately small minimum illustrative values,
 # never a partition's max. Measure a small test run (sacct / seff) and size
-# up from that. Partition limits: O2's docs via llms.txt.
+# up from that. Partition limits: the O2 wiki.
 #
 #SBATCH -J jobname                 # change me
 #SBATCH -p short                   # short ≤12h, medium ≤5d, long ≤30d — shortest that fits

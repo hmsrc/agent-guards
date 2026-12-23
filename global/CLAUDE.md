@@ -19,8 +19,8 @@ without it:
   sessions are for brief, attended work.
 - A job ID isn't a running job: check once with `scontrol show job <id>`
   (`Reason`, `StartTime`).
-- Never guess partition limits (set `-t`/`--mem`/`-c`/`--gres` from O2's docs
-  via llms.txt, sized to the work) or this account's default partition and
+- Never guess partition limits (set `-t`/`--mem`/`-c`/`--gres` from the O2
+  wiki, sized to the work) or this account's default partition and
   storage paths (read `account.md`).
 - A hostname the managed tier doesn't name (e.g. a lab's own node) **isn't
   automatically compute** — check `account.md`'s "Private/dedicated nodes"
@@ -32,8 +32,8 @@ remote; never commit to `main`/`master` unless I say to (e.g. a solo scratch
 repo). Mechanics: skill's `references/git-on-o2.md`.
 
 ## Environments
-- Don't set up an environment or install software from memory — follow O2's
-  docs via llms.txt; check `module spider` first. conda/mamba vs. `uv`/venv:
+- Don't set up an environment or install software from memory — follow the O2
+  wiki; check `module spider` first. conda/mamba vs. `uv`/venv:
   use `account.md`'s standing preference, else ask.
 - Keep `conda init`/`source activate` out of `~/.bashrc`/`~/.bash_profile` —
   it silently changes the environment of every shell and batch job. Adding

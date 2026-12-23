@@ -182,12 +182,12 @@ other permission entries.
 ## `skills/o2cluster/` — agent-specific cluster mechanics
 
 Deliberately small: partitions, storage tiers, quotas, and software are
-read from O2's docs via llms.txt, not copied here where they would drift.
+read from the O2 wiki, not copied here where they would drift.
 The skill holds only what those docs won't tell an agent.
 
 | File | Purpose |
 |---|---|
-| `SKILL.md` | Where to find current O2 facts (llms.txt), job-script defaults, pointers to the references below |
+| `SKILL.md` | Where to find current O2 facts (the O2 wiki), job-script defaults, pointers to the references below |
 | `references/claude-code-github-pat-setup.md` | Fine-grained PAT workflow: store at `~/.gh-pat-store/local.env` (`chmod 700`/`600`), never read via bare `env`, extract inline then `unset` |
 | `references/git-on-o2.md` | Why SSH git auth fails in the sandbox; authorization-required ops list vs. safe-without-confirmation ops; PR workflow |
 | `references/testing.md` | Pre-deployment checklist for these templates |

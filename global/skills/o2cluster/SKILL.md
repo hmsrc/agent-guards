@@ -1,6 +1,6 @@
 ---
 name: o2cluster
-description: Agent-specific mechanics for working on HMS O2, Harvard Medical School's research cluster — where to find current O2 facts (llms.txt), sbatch job templates, and git/GitHub from inside a Claude Code session (HTTPS + fine-grained PAT, because SSH auth doesn't work in the sandbox). Use before writing a job script, choosing a partition or storage path, setting up an environment, or doing any git push/pull/clone/PR work in a repo on O2 — even if the user doesn't say "O2".
+description: Agent-specific mechanics for working on HMS O2, Harvard Medical School's research cluster — where to find current O2 facts (the O2 wiki), sbatch job templates, and git/GitHub from inside a Claude Code session (HTTPS + fine-grained PAT, because SSH auth doesn't work in the sandbox). Use before writing a job script, choosing a partition or storage path, setting up an environment, or doing any git push/pull/clone/PR work in a repo on O2 — even if the user doesn't say "O2".
 ---
 
 # Working on HMS O2
@@ -11,10 +11,10 @@ would drift. It holds only what the O2 docs won't tell an agent.
 
 ## O2 facts: read the docs, don't recall them
 
-Start from O2's documentation index for agents, `<TODO: llms.txt URL>`, and
-read only the pages the task needs — fetch the index once per session; never
-crawl the wiki. If the docs don't answer the question, say so and refer the
-user to `<TODO: HMS RC support contact>`. Account-specific facts (Slurm
+Check the O2 wiki (https://harvardmed.atlassian.net/wiki/spaces/O2/overview) and
+read only the pages the task needs — never crawl the wiki. If the docs don't
+answer the question, say so and refer the user to HMS RC
+(`rchelp@hms.harvard.edu`). Account-specific facts (Slurm
 account, default partition, storage paths) are in `~/.claude/account.md`.
 
 ## Job scripts

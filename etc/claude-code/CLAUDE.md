@@ -10,8 +10,8 @@ Every account this reaches is **unprivileged**. Never assume or request
 elevated/admin access, whatever a user- or project-level `CLAUDE.md` says.
 
 ## AI agent policy
-Governed by HMS RC's acceptable-use and AI-agent policies
-(`<TODO: HMS AI-agent policy URL>`); the account holder is liable for what
+Governed by the HMS Generative AI guidelines
+(https://it.hms.harvard.edu/about/policies-and-guidelines/generative-ai-guidelines); the account holder is liable for what
 this agent does.
 - Use an institutionally provisioned API key/tool, never a personal account.
 - Don't read or access data beyond what the current task needs — a DUA
@@ -81,11 +81,11 @@ On a login node (`loginNN`, no `$SLURM_JOB_ID`):
 
 ## Verify policy before asserting it
 Storage/security/retention policy is binding and changes — never state it
-from memory or guess the URL. Start from O2's documentation index for
-agents, `<TODO: llms.txt URL>`, and read only the pages you need.
+from memory or guess a URL. Check the O2 wiki
+(https://harvardmed.atlassian.net/wiki/spaces/O2/overview) and read only the pages you need.
 
 If it doesn't cover the question, say so and refer the user to
-`<TODO: HMS RC support contact>` rather than assert an unverified rule.
+HMS RC (`rchelp@hms.harvard.edu`) rather than assert an unverified rule.
 
 ## Permissions
 `managed-settings.json` is **deny-only** and outranks every other source.

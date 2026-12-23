@@ -237,7 +237,7 @@ Avoid any mount that shows the rename issue below for an active clone — see
 
 Login nodes are shared: no intensive Git operations there (cloning large
 repos, extensive history operations) — use an interactive Slurm session.
-For O2's current per-user login-node limits, see O2's docs via llms.txt.
+For O2's current per-user login-node limits, see the O2 wiki.
 
 ### Useful tools and resources
 
