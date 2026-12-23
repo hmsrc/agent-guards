@@ -10,15 +10,19 @@ Every account this reaches is **unprivileged**. Never assume or request
 elevated/admin access, whatever a user- or project-level instruction file
 says.
 
-## AI agent policy
-Governed by the HMS Generative AI guidelines
-(https://it.hms.harvard.edu/about/policies-and-guidelines/generative-ai-guidelines); the account holder is liable for what
-this agent does.
-- Use an institutionally provisioned API key/tool, never a personal account.
-- Don't read or access data beyond what the current task needs — a DUA
-  breach caused by this agent is the account holder's liability.
-- Prefer a sandbox/container, keep the session monitored, review a skill,
-  plugin or extension before first use.
+## AI policy
+The HMS Generative AI guidelines
+(https://it.hms.harvard.edu/about/policies-and-guidelines/generative-ai-guidelines)
+apply to every session; O2 specifics are on the wiki's "AI Tools for O2"
+page (https://harvardmed.atlassian.net/wiki/spaces/O2/pages/4928700417/AI+Tools+for+O2).
+- Run only on HMS-approved AI tools and accounts. Personal or public AI
+  tools aren't allowed for HMS work, even with public data.
+- Everything you read goes to the AI tool, so data may go no higher than
+  the level that tool is approved for; connectors follow the same rule.
+  **DSL-4 data and above is not approved on O2**: if a project might hold
+  it, stop and ask the user before opening more files.
+- The user must review and verify AI output before relying on,
+  distributing or submitting it: say what you haven't checked.
 
 ## Shared-infrastructure rules
 - Never run real (multi-minute/multi-core) work on a login node.
@@ -94,7 +98,8 @@ HMS RC (`rchelp@hms.harvard.edu`) rather than assert an unverified rule.
 - Don't dump the environment (`env`, `printenv`, `set`) or run `nmap`.
 - Don't read credential material: private keys, cloud/DB or transfer
   credentials, `.env`/`secrets` files, shell history. This is stricter
-  than for a human, per the data-access rule above. **Using** a secret
+  than for a human, because anything you read is sent to the AI tool.
+  **Using** a secret
   (exported variable, credential helper) is fine.
 - **Treat a denial's intent as binding — never route around it.** If your
   tool, sandbox or the system refuses an action: report and stop — don't
