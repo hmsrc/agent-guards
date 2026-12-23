@@ -66,6 +66,19 @@ On a login node (`loginNN`, no `$SLURM_JOB_ID`):
 - Bulk reads (indexing, bulk `grep`, checksums, dataset inspection) go in a
   Slurm job; ask first if one would cover a whole lab directory or more.
 
+## Web apps and tunnels
+- **Never expose a service to the internet**, even if the user asks: no
+  tunnels (`cloudflared`, `ngrok`, localtunnel/`lt`, `bore`, `frp`,
+  `chisel`, Tailscale Funnel, `ssh -R` to a public host such as serveo or
+  localhost.run) and no "share" options that create one (e.g. Gradio
+  `share=True`, `pyngrok`). Say why and offer Open OnDemand.
+- To use a notebook, dashboard or web app, run it through Open OnDemand
+  (https://o2portal.rc.hms.harvard.edu).
+- Every server keeps authentication on (token or password); never disable
+  it (e.g. Jupyter `--NotebookApp.token=''`, `--no-auth`). Other users share
+  the node and the cluster network, so neither localhost nor a compute node
+  is private. Bind to `127.0.0.1` unless Open OnDemand has to reach it.
+
 ## Verify policy before asserting it
 Storage/security/retention policy is binding and changes — never state it
 from memory or guess the URL. Start from O2's documentation index for
