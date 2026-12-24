@@ -178,6 +178,12 @@ merges per variable across admin sources, and `deniedMcpServers` merges from
 every source, so the managed copy is enforcement a user can't edit away. They
 are **mirrored**, not moved — the user-tier copies stay in `global/settings.json`.
 
+**`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` is deliberately not set**, at
+either tier. It was inherited from FAS RC and broke O2 work: beyond telemetry
+it disables auto-updates, `/feedback`, release notes, feature-flag fetching and
+with it Remote Control. `DISABLE_TELEMETRY` and `DISABLE_ERROR_REPORTING`
+cover the telemetry intent; no HMS RC rule restricts the rest.
+
 **Why settings are mirrored when the two `CLAUDE.md` files are not.** The
 `CLAUDE.md` split exists because both files load into context every turn, so a
 duplicated rule is a per-turn tax on every user. Settings files never enter
